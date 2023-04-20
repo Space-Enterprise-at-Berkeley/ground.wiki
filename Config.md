@@ -52,7 +52,7 @@ This section will detail the format of the config using types. JSONC itself has 
 - boards ({string: Board}) // The boards that the dashboard listens for
 - influxMap ({Field: string}) // Which fields should be mapped to a different name when sent to Influx
 - windows ({string: Window}) // The displays available for this dashboard
-- preprocessors ({[Field](https://github.com/Space-Enterprise-at-Berkeley/ground/wiki/Config#field): Preprocessor[]}) // The preprocessor registry
+- preprocessors ({Field: Preprocessor[]}) // The preprocessor registry
 - burnTume (number) // Burn/flow time in ms
 - mode (number) // System mode. 0 = launch, 1 = hotfire, 2 = coldflow, 3 = gasflow
 - controller (string) // ID of the board used as the ground controller to handle launch and abort processes
