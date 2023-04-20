@@ -5,8 +5,7 @@ The following preprocessors are currently available:
 
 
 ## Linear
-`"linear"`
-Linearly transforms data using a simple y=mx+b.
+`"linear"` Linearly transforms data using a simple y=mx+b.
 ```ts
 0. (number) // The slope of the transform (m)
 1. (number) // The offset of the transform (b)
@@ -14,8 +13,7 @@ Linearly transforms data using a simple y=mx+b.
 
 
 ## Rate of Change
-`"roc"`
-Calculates the rate of change of data by averaging the rates of change of the last 10 samples.
+`"roc"` Calculates the rate of change of data by averaging the rates of change of the last 10 samples.
 ```ts
 // No arguments
 ```
