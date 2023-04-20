@@ -62,7 +62,7 @@ This section will detail the format of the config using types. JSONC itself has 
 ## Field
 `string` A field of a packet sent by a board.
 
-Fields are in the format `"board.value"`, where `board` is a board ID and `value` is the value being listened for. For example, `"lc.lcValue1"` would listen for the value `lcValue1` (load cell channel 1) sent by the board `lc` (presumably a load cell board).
+Fields are in the format `"board.value"`, where `board` is a board ID and `value` is the value being listened for. For example, `"lc.lcValue1"` would listen for the value `lcValue1` (load cell channel 1) sent by the board `lc` (presumably a load cell board). Alternately, they can be in the format `"board.value@suffix"`, where `suffix` is the suffix of a preprocessor applied to the data. The preprocessor must also be registered for that field in the config.
 
 
 ## Board
@@ -70,4 +70,12 @@ Fields are in the format `"board.value"`, where `board` is a board ID and `value
 ```ts
 - type (string) // The board type, used to determine its packet mapping. Current supported types are "ac", "tc", "lc", "pt", "ereg", and "flightV4"
 - address (string) // The IP address of the board
+```
+
+## Preprocessor
+`object` A preprocessor definition used to process data before displaying it.
+```ts
+- suffix (string) // The suffix to be applied to the field to create the name for the processed version of the field.
+- func (string) // The preprocessor to be applied. See the preprocessors page for a list of available preprocessors.
+- args (any[]) // The arguments for the preprocessor function.
 ```
