@@ -87,5 +87,11 @@ Fields are in the format `"board.value"`, where `board` is a board ID and `value
 ```ts
 - name (string) // The window's display name
 - layout (string) // The window's layout. The only option currently available is "9-grid"
-// Additional fields determined by the layout
+// Additional fields determined by the layout (see below)
+```
+
+### 9-Grid
+`"9-grid"` A 3x3 grid of displays.
+```
+- slots (Display[]) // The displays shown on this window
 ```
