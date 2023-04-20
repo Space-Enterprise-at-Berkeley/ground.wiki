@@ -72,10 +72,20 @@ Fields are in the format `"board.value"`, where `board` is a board ID and `value
 - address (string) // The IP address of the board
 ```
 
+
 ## Preprocessor
 `object` A preprocessor definition used to process data before displaying it.
 ```ts
-- suffix (string) // The suffix to be applied to the field to create the name for the processed version of the field.
-- func (string) // The preprocessor to be applied. See the preprocessors page for a list of available preprocessors.
-- args (any[]) // The arguments for the preprocessor function.
+- suffix (string) // The suffix to be applied to the field to create the name for the processed version of the field
+- func (string) // The preprocessor to be applied. See the preprocessors page for a list of available preprocessors
+- args (any[]) // The arguments for the preprocessor function
+```
+
+
+## Window
+`object` A window of the dashboard.
+```ts
+- name (string) // The window's display name
+- layout (string) // The window's layout. The only option currently available is "9-grid"
+// Additional fields determined by the layout
 ```
