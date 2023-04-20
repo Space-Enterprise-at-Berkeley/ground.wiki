@@ -65,6 +65,15 @@ This section will detail the format of the config using types. JSONC itself has 
 Fields are in the format `"board.value"`, where `board` is a board ID and `value` is the value being listened for. For example, `"lc.lcValue1"` would listen for the value `lcValue1` (load cell channel 1) sent by the board `lc` (presumably a load cell board). Alternately, they can be in the format `"board.value@suffix"`, where `suffix` is the suffix of a preprocessor applied to the data. The preprocessor must also be registered for that field in the config.
 
 
+## Color
+`array` An array of three numbers that represent the RGB value of a color.
+```ts
+0. (number) // The red value (0-255)
+1. (number) // The green value (0-255)
+2. (number) // The blue value (0-255)
+```
+
+
 ## Board
 `object` The definition for a board. This refers to a specific instance of a board, not a board type.
 ```ts
@@ -86,12 +95,65 @@ Fields are in the format `"board.value"`, where `board` is a board ID and `value
 `object` A window of the dashboard.
 ```ts
 - name (string) // The window's display name
-- layout (string) // The window's layout. The only option currently available is "9-grid"
+- layout (string) // The window's layout. The current options are listed below
 // Additional fields determined by the layout (see below)
 ```
 
-### 9-Grid
+### 9 Grid
 `"9-grid"` A 3x3 grid of displays.
 ```
 - slots (Display[]) // The displays shown on this window
+```
+
+
+## Display
+`object` A rectangle in which data is displayed.
+```ts
+- type (string) // The display type. The current options are listed below
+// Additional fields determined by the type (see below)
+```
+
+### Six Square
+`"six-square"` A 3x2 grid of six numeric values.
+```ts
+- values (SixSquareValue[]) // The fields shown in the display
+```
+###### SixSquareValue
+`object` A field shown in a Six Square
+```ts
+- field (string | null) // The field to display. If null, leave this space empty, and other fields are unnecessary
+- name (string) // The display name
+- units (string) // The units of the value
+```
+
+### Graph
+`"six-square"` A graph of values over time.
+```ts
+- values (GraphValue[]) // The fields shown in the display
+```
+###### GraphValue
+`object` A field shown in a Six Square
+```ts
+- field (string) // The field to display
+- name (string) // The display name
+- units (string) // The units of the value
+- color (Color) // The color of the graph
+```
+
+### Four Button
+`"four-button"` A 2x2 grid of four buttons. Note that some button types are too tall, so it may not be possible to fit all four buttons without overlap.
+```ts
+- buttons (Button[]) // The buttons in this display
+```
+
+### Logs
+`"logs"` The event log
+```ts
+// No additional fields
+```
+
+### Launch
+`"logs"` The launch and abort buttons
+```ts
+// No additional fields
 ```
