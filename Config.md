@@ -48,7 +48,7 @@ This section will detail the format of the config using types. JSONC itself has 
 ## Root
 `object` The root of the config.
 
-```jsonc
+```ts
 - boards ({string: Board}) // The boards that the dashboard listens for
 - influxMap ({Field: string}) // Which fields should be mapped to a different name when sent to Influx
 - windows ({string: Window}) // The displays available for this dashboard
@@ -58,7 +58,15 @@ This section will detail the format of the config using types. JSONC itself has 
 - controller (string) // ID of the board used as the ground controller to handle launch and abort processes
 ```
 
+
 ## Field
 `string` A field of a packet sent by a board.
 
 Fields are in the format `"board.value"`, where `board` is a board ID and `value` is the value being listened for. For example, `"lc.lcValue1"` would listen for the value `lcValue1` (load cell channel 1) sent by the board `lc` (presumably a load cell board).
+
+
+## Board
+`object` The definition for a board. This refers to a specific instance of a board, not a board type.
+```jsonc
+
+```
