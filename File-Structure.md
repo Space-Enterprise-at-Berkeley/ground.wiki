@@ -15,5 +15,5 @@ This is an incomplete list of all of the files in the dashboard as well as their
   * `main.js` - Manages Electron windows
 * `telemetry` - Contains the React site that is the dashboard
   * `public/static/3d-models/LAD4.gltf` - 3D model of a rocket used for orientation displays
-  * src - Contains source code...
+  * `src` - Contains source code...
     * 
