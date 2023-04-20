@@ -67,6 +67,7 @@ Fields are in the format `"board.value"`, where `board` is a board ID and `value
 
 ## Board
 `object` The definition for a board. This refers to a specific instance of a board, not a board type.
-```jsonc
-
+```ts
+- type (string) // The board type, used to determine its packet mapping. Current supported types are "ac", "tc", "lc", "pt", "ereg", and "flightV4"
+- address (string) // The IP address of the board
 ```
