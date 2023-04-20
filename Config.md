@@ -38,3 +38,18 @@ Using `config.jsonc` as the root config file will result in the following compil
 	}
 }
 ```
+
+
+
+### Format
+This section will detail the format of the config using types. JSONC itself has several primitive types (`object`, `array`, `string`, `number`, `boolean`, and `null`, but this documentation will expand on that with more types. These additional types are simply objects, just with a set list of properties.
+
+
+## Root
+The root of the config.
+```
+- boards ({string: Board}): The boards that the dashboard listens for
+- influxMap ({Field: string}): Which fields should be mapped to a different name when sent to Influx
+- windows ({string: Window}): The displays available for this dashboard
+- preprocessors ({Field: Preprocessor[]}): The preprocessor registry
+```
